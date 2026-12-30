@@ -32,8 +32,8 @@ export function ProjectsSection() {
       tone="alt"
     >
       <p className="mb-8 max-w-3xl text-ink-soft">
-        Selected applications and security work. Each case study explains the
-        implementation, supporting evidence, and current limitations.
+        13th Month is my flagship, engineered and launched on my own. Each case study says what
+        the project does and which part of it is mine.
       </p>
       {isPending ? (
         <div className="grid gap-6 md:grid-cols-2">
@@ -45,12 +45,24 @@ export function ProjectsSection() {
           {(projects ?? [])
             .filter((p) => p.featured)
             .map((p) => (
-              <RevealItem key={p.id} className="h-full">
+              <RevealItem
+                key={p.id}
+                className={p.coverImage ? 'h-full md:col-span-2' : 'h-full'}
+              >
                 <motion.article
                   whileHover={reduce ? undefined : { y: -4 }}
                   transition={{ duration: 0.16 }}
                   className="group relative flex h-full flex-col rounded-card border border-line bg-surface p-6 shadow-card transition-shadow duration-fast hover:shadow-lift"
                 >
+                  {p.coverImage && (
+                    <img
+                      src={p.coverImage}
+                      alt={`The ${p.title} website`}
+                      width={1440}
+                      height={900}
+                      className="mb-6 w-full rounded-field border border-line"
+                    />
+                  )}
                   <h3 className="font-display text-title font-semibold text-ink">
                     <Link
                       to={`/projects/${p.slug}`}
@@ -63,7 +75,7 @@ export function ProjectsSection() {
                     {p.summary}
                   </p>
                   <ul className="mt-5 flex flex-wrap gap-1.5">
-                    {p.tech.slice(0, 6).map((t) => (
+                    {p.tech.slice(0, 7).map((t) => (
                       <li key={t}>
                         <Chip>{t}</Chip>
                       </li>
@@ -80,6 +92,16 @@ export function ProjectsSection() {
                     </span>
                   </p>
                   <div className="relative z-10 mt-4 flex flex-wrap gap-4 text-sm">
+                    {p.links.live && (
+                      <a
+                        href={p.links.live}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="font-semibold text-accent underline underline-offset-4"
+                      >
+                        Live site<span className="sr-only"> of {p.title}</span>
+                      </a>
+                    )}
                     {p.links.github ? (
                       <a
                         href={p.links.github}

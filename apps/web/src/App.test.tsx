@@ -18,7 +18,7 @@ describe('App', () => {
   it('renders brand in nav and the hero name', () => {
     renderApp();
     const nav = screen.getByRole('navigation', { name: /primary/i });
-    expect(within(nav).getByText(/DAVEVSGOLIATH/i)).toBeInTheDocument();
+    expect(within(nav).getByText(/Dawit Zelleke/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Dawit/i);
   });
 

@@ -1,23 +1,25 @@
 /**
  * Static site content — the single source for copy that lives in code.
- * Projects come from fixtures (M2) → API (M4).
+ * Jobs, skills, education and leadership repeat the resume word for word in
+ * their facts: change one, change the other.
  */
 export const site = {
-  brand: 'DAVEVSGOLIATH',
+  brand: 'Dawit Zelleke',
   name: 'Dawit Zelleke',
-  role: 'Junior web / full-stack developer',
-  tagline: 'I build database-backed web applications with C#, PHP, and JavaScript.',
+  role: 'Full-stack developer',
+  tagline:
+    'I built and launched 13thmonth.ca, a live Ethiopian calendar, with C#, .NET, React and TypeScript.',
   availability: 'Available January 2027',
-  graduation: 'Expected December 2026',
   location: 'Ottawa, ON',
-  email: 'Dawit.Zelleke13@gmail.com',
+  email: 'dawit.zelleke13@gmail.com',
   github: 'https://github.com/DawitZelleke',
   linkedin: 'https://linkedin.com/in/DawitZelleke13',
-  resumePath: '/Dawit_Zelleke_Resume.pdf',
+  /** The PDF in apps/web/public. Set it to null to hide the resume buttons. */
+  resumePath: '/Dawit_Zelleke_Resume.pdf' as string | null,
   meta: {
-    title: 'Dawit Zelleke — Junior web developer, Ottawa',
+    title: 'Dawit Zelleke — Full-stack developer, Ottawa',
     description:
-      'Junior web developer in Ottawa. ASP.NET Core, Laravel, React, and SQL. Graduating December 2026; available January 2027.',
+      'Full-stack developer in Ottawa: C#, .NET, React and TypeScript. Built and launched 13thmonth.ca. Available January 2027.',
   },
 } as const;
 
@@ -28,93 +30,94 @@ export const navSections = [
   { id: 'skills', label: 'Skills' },
   { id: 'experience', label: 'Experience' },
   { id: 'education', label: 'Education' },
-  { id: 'off-duty', label: 'Off-duty' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
 export const skills = [
   {
     group: 'Languages',
-    items: ['C#', 'PHP', 'JavaScript', 'TypeScript', 'SQL', 'HTML', 'CSS'],
+    items: ['C#', 'TypeScript', 'JavaScript', 'SQL', 'PHP', 'HTML', 'CSS'],
   },
   {
-    group: 'Web applications',
-    items: ['ASP.NET Core MVC', 'Laravel', 'Livewire', 'React', 'Node.js', 'Express'],
+    group: 'Frameworks',
+    items: ['.NET', 'ASP.NET Core', 'Entity Framework Core', 'React', 'Laravel', 'Node.js'],
   },
   {
-    group: 'Data',
-    items: [
-      'Entity Framework Core',
-      'Eloquent',
-      'SQLite',
-      'PostgreSQL',
-      'Database migrations',
-    ],
+    group: 'Tools',
+    items: ['Git', 'Docker', 'GitHub Actions (CI/CD)', 'Linux', 'xUnit', 'Vitest'],
   },
   {
-    group: 'Application security',
-    items: [
-      'Ownership authorization',
-      'CSRF protection',
-      'Parameterized queries',
-      'Password hashing',
-      'Input validation',
-    ],
-  },
-  {
-    group: 'Testing and workflow',
-    items: ['PHPUnit', 'Vitest', 'Git', 'GitHub', 'Linux', 'Regression testing'],
+    group: 'Databases and security',
+    items: ['PostgreSQL', 'SQLite', 'OWASP practices'],
   },
 ] as const;
 
-export const experience = [
-  {
-    org: 'Azawent Seniors Association',
-    role: 'Team Lead',
-    span: '2020 — 2025',
-    where: 'Ottawa, ON',
-    points: [
-      'Managed a government-funded food delivery program and led weekly digital literacy workshops for seniors.',
-    ],
-  },
+export type Role = {
+  org: string;
+  role: string;
+  span: string;
+  points: readonly string[];
+};
+
+export const experience: readonly Role[] = [
   {
     org: 'The Home Depot Canada',
     role: 'Flooring Associate',
-    span: '2025 — present',
-    where: 'Ottawa, ON',
+    span: 'March 2025 – Present',
     points: [
-      'Solve customer problems collaboratively in a fast-paced retail environment, balancing multiple priorities with accuracy.',
+      'Advise flooring customers and troubleshoot store systems, including POS terminals, scanners and printers.',
     ],
   },
   {
-    org: "McDonald's Canada",
-    role: 'Team Lead',
-    span: '2020 — 2023',
-    where: 'Ottawa, ON',
+    org: 'Best Buy Canada',
+    role: 'Seasonal Appliance Advisor',
+    span: 'October 2023 – January 2024',
     points: [
-      'Supervised a team of 5+, handled scheduling and onboarding, and implemented stock-control improvements.',
+      'Advised customers on home appliances through the holiday season on a three-month contract.',
+    ],
+  },
+  {
+    org: 'Azawent Seniors Association',
+    role: 'Delivery Driver and Workshop Assistant',
+    span: 'September 2022 – February 2023',
+    points: [
+      'Delivered food to seniors at retirement homes and apartments across Ottawa in a government-funded program.',
+      'Helped 10–12 seniors one-on-one with phones, tablets and apps in weekly workshops with the lead instructor.',
+    ],
+  },
+  {
+    org: 'McDonald’s Canada',
+    role: 'Crew Trainer',
+    span: '2017 – 2022',
+    points: [
+      'Promoted from crew member to crew trainer in 2019, trained 3–5 new hires and handled customer complaints.',
+    ],
+  },
+];
+
+export const leadership: readonly Role[] = [
+  {
+    org: 'Mindtrust',
+    role: 'Emerging Leader',
+    span: 'May 2026 – December 2026',
+    points: [
+      'Completed the five-week Ascend cohort and the ten-week Apex pilot, an advanced track reserved for alumni.',
     ],
   },
   {
     org: '211 Kiwanis Air Cadet Squadron',
-    role: 'Cadet / Peer Leader',
-    span: '2013 — 2018',
-    where: 'Ottawa, ON',
+    role: 'Sergeant',
+    span: '2013 – 2018',
     points: [
-      'Mentored peers and coordinated project-based training in a structured, discipline-focused program.',
+      'Rose through the ranks to Sergeant across five years of disciplined service, beginning at age 12.',
     ],
   },
-] as const;
+];
 
 export const education = [
   {
     school: 'Algonquin College',
-    program: 'Diploma, Web Development & Internet Applications',
-    span: 'Expected December 2026',
-  },
-  {
-    school: 'Carleton University',
-    program: 'Coursework toward B.Eng., Software Engineering',
-    span: '2020 — 2024',
+    program: 'Diploma, Web Development and Internet Applications',
+    span: 'December 2026',
   },
 ] as const;

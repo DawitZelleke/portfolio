@@ -9,6 +9,10 @@ import { FieldWrap, TextArea, TextInput } from '@/components/ui/Field';
 import { site } from '@/content/site';
 import { submitContact } from '@/lib/api';
 
+/** Without an API to receive it, the form would only fail, so an email link stands in its place. */
+const HAS_API =
+  Boolean(import.meta.env.VITE_API_URL) && import.meta.env.VITE_STATIC_ONLY !== 'true';
+
 const contactFormSchema = z.object({
   name: z.string().min(1, 'Please add your name.').max(120),
   email: z.string().email('That email doesn’t look right.'),
@@ -36,8 +40,8 @@ export function ContactSection() {
       <div className="grid gap-10 md:grid-cols-[2fr_3fr]">
         <Reveal className="space-y-5 text-[1.02rem] leading-relaxed text-ink-soft">
           <p>
-            Hiring for a co-op or internship? Building something for your organization?
-            I read everything that comes through here.
+            Hiring a full-stack developer? I am available for full-time work from January
+            2027.
           </p>
           <p>
             Prefer email? Reach me directly at{' '}
@@ -46,14 +50,13 @@ export function ContactSection() {
             </a>
             .
           </p>
-          <p className="ledger">responses within 24h, usually faster</p>
         </Reveal>
 
         <Reveal>
-          {import.meta.env.VITE_STATIC_ONLY === 'true' ? (
+          {!HAS_API ? (
             <div className="rounded-card border border-line bg-surface p-6 shadow-card sm:p-8">
               <h3 className="font-display text-title font-semibold text-ink">Start a conversation</h3>
-              <p className="mt-3 text-ink-soft">Tell me about the role or project you have in mind. Send me an email and I’ll get back to you.</p>
+              <p className="mt-3 text-ink-soft">Tell me about the role, and I’ll get back to you.</p>
               <a href={`mailto:${site.email}`} className="mt-6 inline-flex min-h-11 items-center rounded-button bg-accent px-5 py-2.5 font-semibold text-white transition-colors hover:bg-accent-deep">Email me ↗</a>
             </div>
           ) : mutation.isSuccess ? (

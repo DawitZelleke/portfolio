@@ -61,17 +61,21 @@ export function Hero() {
           className="mt-6 max-w-xl text-lg text-ink-soft sm:text-xl"
           {...fadeUp(0.42)}
         >
-          {site.role}. {site.tagline} My work includes ASP.NET Core and Laravel
-          applications, ownership checks, and documented security fixes.
+          {site.role}. {site.tagline}
         </motion.p>
 
         <motion.div className="mt-9 flex flex-wrap items-center gap-3" {...fadeUp(0.55)}>
           <ButtonLink to="/#projects">
             View my work
           </ButtonLink>
-          <ButtonLink to={site.resumePath} external variant="secondary">
-            Resume (PDF)
+          <ButtonLink to="https://13thmonth.ca" external variant="secondary">
+            Visit 13thmonth.ca
           </ButtonLink>
+          {site.resumePath && (
+            <ButtonLink to={site.resumePath} external variant="secondary">
+              Resume (PDF)
+            </ButtonLink>
+          )}
           <a
             href={site.github}
             target="_blank"

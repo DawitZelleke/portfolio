@@ -14,9 +14,9 @@ describe('public project content', () => {
     vi.stubGlobal('fetch', fetch);
     const { fetchProjects, fetchProject } = await import('./api');
     expect((await fetchProjects()).filter((p) => p.featured).map((p) => p.slug)).toEqual([
-      'budget-tracker',
+      '13th-month',
+      'lafadalu-family-tree',
       'devtalk-security',
-      'ideanest',
     ]);
     expect((await fetchProject('devtalk-security'))?.links.github).toBe(
       'https://github.com/DawitZelleke/devtalk-labs',
@@ -35,7 +35,7 @@ describe('public project content', () => {
     vi.stubGlobal('fetch', fetch);
     const { fetchProjects, fetchProject } = await import('./api');
     expect((await fetchProjects())[0].title).toBe('Admin-managed record');
-    expect((await fetchProject('budget-tracker'))?.title).toBe('Budget Tracker');
+    expect((await fetchProject('13th-month'))?.title).toBe('13th Month: Ethiopian Calendar');
     expect(fetch).toHaveBeenCalledTimes(2);
   });
 });
