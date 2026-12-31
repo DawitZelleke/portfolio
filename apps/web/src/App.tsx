@@ -16,8 +16,7 @@ const AdminApp = lazy(() =>
 
 function NotFound() {
   return (
-    <div className="mx-auto max-w-3xl px-5 pb-24 pt-40 text-center">
-      <p className="ledger mb-4">404 · not on the record</p>
+    <div className="mx-auto max-w-3xl px-5 pb-24 pt-24 text-center">
       <h1 className="font-display text-display font-semibold text-ink">This page doesn’t exist</h1>
       <p className="mt-4 text-ink-soft">The link may be old, or mistyped.</p>
       <div className="mt-8">
@@ -56,7 +55,7 @@ const App = () => (
         <Route
           path="/projects/:slug"
           element={
-            <Suspense fallback={<div className="px-5 pt-40 text-center text-ink-soft">Loading…</div>}>
+            <Suspense fallback={<div className="px-5 pt-24 text-center text-ink-soft">Loading…</div>}>
               <CaseStudyPage />
             </Suspense>
           }
@@ -65,7 +64,7 @@ const App = () => (
           path="/admin/*"
           element={
             <Suspense
-              fallback={<div className="px-5 pt-40 text-center text-ink-soft">Loading…</div>}
+              fallback={<div className="px-5 pt-24 text-center text-ink-soft">Loading…</div>}
             >
               <AdminApp />
             </Suspense>

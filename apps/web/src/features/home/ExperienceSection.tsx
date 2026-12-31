@@ -1,55 +1,48 @@
-import { Reveal, RevealItem } from '@/components/motion';
 import { Section } from '@/components/layout/Section';
 import { education, experience, leadership, type Role } from '@/content/site';
 
 function Roles({ roles }: { roles: readonly Role[] }) {
   return (
-    <Reveal stagger className="space-y-0">
+    <ul className="space-y-8">
       {roles.map((job) => (
-        <RevealItem
-          key={`${job.org}-${job.role}`}
-          className="grid gap-2 border-b border-line py-7 first:pt-0 last:border-b-0 sm:grid-cols-[12rem_1fr] sm:gap-8"
-        >
-          <p className="font-mono text-[0.8rem] font-medium text-ink-faint">{job.span}</p>
+        <li key={`${job.org}-${job.role}`} className="grid gap-x-10 gap-y-2 sm:grid-cols-[2fr_3fr]">
           <div>
-            <h3 className="font-display text-lg font-semibold text-ink">{job.role}</h3>
-            <p className="mt-0.5 text-ink-soft">{job.org}</p>
-            <ul className="mt-3 space-y-2 text-[0.98rem] leading-relaxed text-ink-soft">
-              {job.points.map((pt) => (
-                <li key={pt}>{pt}</li>
-              ))}
-            </ul>
+            <h3 className="font-semibold text-ink">{job.role}</h3>
+            <p className="text-ink-soft">{job.org}</p>
+            <p className="text-ink-soft">{job.span}</p>
           </div>
-        </RevealItem>
+          <div className="space-y-2">
+            {job.points.map((pt) => (
+              <p key={pt}>{pt}</p>
+            ))}
+          </div>
+        </li>
       ))}
-    </Reveal>
+    </ul>
   );
 }
 
 export function ExperienceSection() {
   return (
     <>
-      <Section id="experience" entry="04 · work history" title="Experience">
+      <Section id="experience" title="Experience">
         <Roles roles={experience} />
       </Section>
 
-      <Section id="leadership" entry="05 · leadership" title="Leadership" tone="alt">
+      <Section id="leadership" title="Leadership">
         <Roles roles={leadership} />
       </Section>
 
-      <Section id="education" entry="06 · education" title="Education">
-        <Reveal stagger className="grid gap-5 sm:grid-cols-2">
+      <Section id="education" title="Education">
+        <ul className="space-y-6">
           {education.map((ed) => (
-            <RevealItem
-              key={ed.school}
-              className="rounded-card border border-line bg-surface p-6 shadow-card"
-            >
-              <p className="font-mono text-[0.8rem] font-medium text-ink-faint">{ed.span}</p>
-              <h3 className="mt-2 font-display text-lg font-semibold text-ink">{ed.school}</h3>
-              <p className="mt-1 text-[0.95rem] text-ink-soft">{ed.program}</p>
-            </RevealItem>
+            <li key={ed.school}>
+              <h3 className="font-semibold text-ink">{ed.program}</h3>
+              <p className="text-ink-soft">{ed.school}</p>
+              <p className="text-ink-soft">{ed.span}</p>
+            </li>
           ))}
-        </Reveal>
+        </ul>
       </Section>
     </>
   );

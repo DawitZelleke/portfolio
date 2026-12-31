@@ -19,7 +19,7 @@ function LoginPage({ onAuthed }: { onAuthed: () => void }) {
 
   return (
     <div className="mx-auto max-w-sm px-5 pb-24 pt-40">
-      <p className="ledger ledger-rule mb-4">restricted · admin</p>
+      <p className="mb-4 text-ink-soft">restricted · admin</p>
       <h1 className="font-display text-display font-semibold text-ink">Sign in</h1>
       <form
         className="mt-8 space-y-5"

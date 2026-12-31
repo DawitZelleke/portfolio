@@ -3,9 +3,7 @@ import { useEffect } from 'react';
 import Markdown from 'react-markdown';
 import { Link, useParams } from 'react-router-dom';
 import remarkGfm from 'remark-gfm';
-import { Reveal } from '@/components/motion';
 import { ButtonLink } from '@/components/ui/Button';
-import { Chip } from '@/components/ui/Chip';
 import { fetchProject } from '@/lib/api';
 import { site } from '@/content/site';
 
@@ -25,7 +23,7 @@ export function CaseStudyPage() {
 
   if (isPending) {
     return (
-      <div className="mx-auto max-w-3xl animate-pulse px-5 pb-24 pt-36">
+      <div className="mx-auto max-w-3xl animate-pulse px-5 pb-24 pt-12">
         <div className="mb-6 h-4 w-40 rounded bg-surface-2" />
         <div className="mb-4 h-10 w-3/4 rounded bg-surface-2" />
         <div className="h-4 w-full rounded bg-surface-2" />
@@ -35,8 +33,7 @@ export function CaseStudyPage() {
 
   if (!project) {
     return (
-      <div className="mx-auto max-w-3xl px-5 pb-24 pt-36 text-center">
-        <p className="ledger mb-4">404 · not on the record</p>
+      <div className="mx-auto max-w-3xl px-5 pb-24 pt-12 text-center">
         <h1 className="font-display text-display font-semibold">No such case study</h1>
         <p className="mt-4 text-ink-soft">
           It may have been unpublished, or the link is off.
@@ -49,30 +46,23 @@ export function CaseStudyPage() {
   }
 
   return (
-    <article className="px-5 pb-24 pt-36 sm:px-8">
+    <article className="px-5 pb-24 pt-12 sm:px-8">
       <div className="mx-auto w-full max-w-3xl">
-        <Reveal>
-          <p className="ledger ledger-rule mb-5">
-            case study ·{' '}
-            {project.publishedAt
-              ? new Date(project.publishedAt).getFullYear()
-              : 'project overview'}
-          </p>
-          <h1 className="font-display text-display font-bold tracking-tight text-ink">
+        <header>
+          <h1 className="font-display text-display font-medium tracking-tight text-ink">
             {project.title}
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-ink-soft">{project.summary}</p>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {project.tech.map((t) => (
-              <li key={t}>
-                <Chip>{t}</Chip>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-4">{project.summary}</p>
+          <p className="mt-4 text-ink-soft">{project.tech.join(', ')}</p>
           <div className="mt-6 flex flex-wrap gap-3">
+            {project.links.live && (
+              <ButtonLink to={project.links.live} external>
+                Visit the live site
+              </ButtonLink>
+            )}
             {project.links.github && (
               <ButtonLink to={project.links.github} external variant="secondary">
-                View source ↗
+                Source code
               </ButtonLink>
             )}
             {project.links.docs && (
@@ -80,24 +70,16 @@ export function CaseStudyPage() {
                 Verification notes
               </ButtonLink>
             )}
-            {project.links.live && (
-              <ButtonLink to={project.links.live} external>
-                Visit live ↗
-              </ButtonLink>
-            )}
           </div>
-        </Reveal>
+        </header>
 
-        <Reveal className="prose-custom mt-12 border-t border-line pt-10" delay={0.1}>
+        <div className="prose-custom mt-12 border-t border-line pt-10">
           <Markdown remarkPlugins={[remarkGfm]}>{project.body}</Markdown>
-        </Reveal>
+        </div>
 
         <div className="mt-16 border-t border-line pt-8">
-          <Link
-            to="/#projects"
-            className="font-semibold text-accent underline-offset-4 hover:underline"
-          >
-            ← All projects
+          <Link to="/#projects" className="text-link">
+            All projects
           </Link>
         </div>
       </div>

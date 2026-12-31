@@ -21,7 +21,7 @@ export function AuditPage({ onSessionExpired }: { onSessionExpired: () => void }
     <div>
       <div className="mb-6 flex items-baseline justify-between">
         <h1 className="font-display text-title font-semibold text-ink">Audit log</h1>
-        <p className="ledger">append-only · newest first</p>
+        <p className="text-ink-soft">append-only · newest first</p>
       </div>
       <div className="overflow-x-auto rounded-card border border-line bg-surface shadow-card">
         <table className="w-full text-left text-sm">

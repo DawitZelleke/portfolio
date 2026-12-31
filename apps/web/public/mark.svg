@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DZ compass mark">
-  <rect width="64" height="64" rx="14" fill="#142238"/>
-  <circle cx="32" cy="32" r="21" fill="none" stroke="#60a5fa" stroke-width="2.5"/>
-  <polygon points="32,10 39,32 32,38 25,32" fill="#60a5fa"/>
-  <polygon points="32,54 39,32 32,26 25,32" fill="#5eead4"/>
-  <circle cx="32" cy="32" r="4.5" fill="#f5f8ff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="A dial with the 13th month marked">
+  <circle cx="32" cy="32" r="31" fill="#35202f"/>
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#fbf3ea" stroke-width="8"/>
+  <path d="M32 32V3A29 29 0 0 0 17.5 6.9Z" fill="#dfae52"/>
+  <circle cx="32" cy="32" r="12" fill="#35202f"/>
 </svg>

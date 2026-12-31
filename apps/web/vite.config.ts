@@ -10,6 +10,8 @@ export default defineConfig({
       '@': '/src',
     },
   },
+  // Inlined fonts become data: URLs, which the site's Content-Security-Policy blocks.
+  build: { assetsInlineLimit: 0 },
   test: {
     environment: 'jsdom',
     globals: true,

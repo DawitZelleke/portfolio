@@ -2,7 +2,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { Reveal } from '@/components/motion';
 import { Section } from '@/components/layout/Section';
 import { Button } from '@/components/ui/Button';
 import { FieldWrap, TextArea, TextInput } from '@/components/ui/Field';
@@ -36,30 +35,20 @@ export function ContactSection() {
   });
 
   return (
-    <Section id="contact" entry="07 · open channel" title="Let’s talk" tone="alt">
-      <div className="grid gap-10 md:grid-cols-[2fr_3fr]">
-        <Reveal className="space-y-5 text-[1.02rem] leading-relaxed text-ink-soft">
-          <p>
-            Hiring a full-stack developer? I am available for full-time work from January
-            2027.
-          </p>
-          <p>
-            Prefer email? Reach me directly at{' '}
-            <a className="font-semibold text-accent underline-offset-4 hover:underline" href={`mailto:${site.email}`}>
-              {site.email}
-            </a>
-            .
-          </p>
-        </Reveal>
+    <Section id="contact" title="Contact">
+      <div className="space-y-8">
+        <p className="max-w-xl">
+          Hiring a full-stack developer? I am available for full-time work from January 2027.
+          Tell me about the role, and I’ll get back to you.
+        </p>
+        <p className="text-title">
+          <a className="text-link break-words" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+        </p>
 
-        <Reveal>
-          {!HAS_API ? (
-            <div className="rounded-card border border-line bg-surface p-6 shadow-card sm:p-8">
-              <h3 className="font-display text-title font-semibold text-ink">Start a conversation</h3>
-              <p className="mt-3 text-ink-soft">Tell me about the role, and I’ll get back to you.</p>
-              <a href={`mailto:${site.email}`} className="mt-6 inline-flex min-h-11 items-center rounded-button bg-accent px-5 py-2.5 font-semibold text-white transition-colors hover:bg-accent-deep">Email me ↗</a>
-            </div>
-          ) : mutation.isSuccess ? (
+        {HAS_API &&
+          (mutation.isSuccess ? (
             <div
               className="rounded-card border border-moss/30 bg-moss-tint p-8 text-center"
               role="status"
@@ -72,7 +61,7 @@ export function ContactSection() {
           ) : (
             <form
               onSubmit={handleSubmit((values) => mutation.mutate(values))}
-              className="space-y-5 rounded-card border border-line bg-surface p-6 shadow-card sm:p-8"
+              className="space-y-5 rounded-card border border-line bg-surface p-6 sm:p-8"
               noValidate
             >
               <div className="grid gap-5 sm:grid-cols-2">
@@ -120,8 +109,7 @@ export function ContactSection() {
                 {mutation.isPending ? 'Sending…' : 'Send message'}
               </Button>
             </form>
-          )}
-        </Reveal>
+          ))}
       </div>
     </Section>
   );

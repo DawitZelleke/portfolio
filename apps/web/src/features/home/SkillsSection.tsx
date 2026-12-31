@@ -1,30 +1,17 @@
-import { Reveal, RevealItem } from '@/components/motion';
 import { Section } from '@/components/layout/Section';
 import { skills } from '@/content/site';
 
 export function SkillsSection() {
   return (
-    <Section id="skills" entry="03 · skills" title="What I work with">
-      <Reveal stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <Section id="skills" title="Skills">
+      <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
         {skills.map((group) => (
-          <RevealItem
-            key={group.group}
-            className="rounded-card border border-line bg-surface p-6 shadow-card"
-          >
-            <h3 className="ledger mb-4">{group.group}</h3>
-            <ul className="flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-full border border-line bg-canvas px-3 py-1 text-[0.85rem] font-medium text-ink"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </RevealItem>
+          <div key={group.group}>
+            <dt className="font-semibold text-ink">{group.group}</dt>
+            <dd className="mt-1 text-ink-soft">{group.items.join(', ')}</dd>
+          </div>
         ))}
-      </Reveal>
+      </dl>
     </Section>
   );
 }

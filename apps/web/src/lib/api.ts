@@ -21,6 +21,26 @@ async function getJson(path: string): Promise<unknown> {
   return res.json();
 }
 
+/** The reviewed content that ships with the site, ready without a request. */
+export function bundledProjects(): ProjectCard[] {
+  return projectFixtures
+    .filter((p) => p.status === 'published')
+    .map(
+      ({ id, slug, title, summary, tech, links, coverImage, featured, sortOrder }) => ({
+        id,
+        slug,
+        title,
+        summary,
+        tech,
+        links,
+        coverImage,
+        featured,
+        sortOrder,
+      }),
+    )
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+}
+
 /**
  * Public projects use reviewed bundled content by default. Set
  * VITE_PROJECT_SOURCE=api to use admin-managed records with a bundled fallback.
@@ -31,22 +51,7 @@ export async function fetchProjects(): Promise<ProjectCard[]> {
     const data = await getJson('/projects');
     return z.array(projectCardSchema).parse(data);
   } catch {
-    return projectFixtures
-      .filter((p) => p.status === 'published')
-      .map(
-        ({ id, slug, title, summary, tech, links, coverImage, featured, sortOrder }) => ({
-          id,
-          slug,
-          title,
-          summary,
-          tech,
-          links,
-          coverImage,
-          featured,
-          sortOrder,
-        }),
-      )
-      .sort((a, b) => a.sortOrder - b.sortOrder);
+    return bundledProjects();
   }
 }
 

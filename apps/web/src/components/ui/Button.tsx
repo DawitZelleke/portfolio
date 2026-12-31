@@ -6,14 +6,14 @@ type Variant = 'primary' | 'secondary' | 'ghost';
 
 const styles: Record<Variant, string> = {
   primary:
-    'bg-accent text-white hover:bg-accent-deep shadow-card hover:shadow-lift',
+    'bg-accent text-white hover:bg-accent-deep',
   secondary:
     'bg-transparent text-ink border border-line-strong hover:border-accent hover:text-accent',
   ghost: 'bg-transparent text-accent hover:bg-accent-tint',
 };
 
 const base =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-button px-5 py-2.5 font-sans text-[0.95rem] font-semibold transition-colors duration-fast cursor-pointer disabled:cursor-not-allowed disabled:opacity-50';
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-button px-5 py-2.5 font-sans text-[1.0625rem] font-semibold transition-colors duration-fast cursor-pointer disabled:cursor-not-allowed disabled:opacity-50';
 
 type CommonProps = {
   variant?: Variant;
