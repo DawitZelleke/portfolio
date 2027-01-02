@@ -11,7 +11,8 @@ skills it presents.
 - **API** — Express 5 · Drizzle · PostgreSQL (PGlite in dev/test).
   Argon2id auth, rotating refresh tokens with reuse detection, RBAC,
   AES-256-GCM encrypted contact messages, append-only audit log,
-  RFC 7807 errors. Self-hosted on a hardened VPS behind Caddy.
+  RFC 7807 errors. Includes the files to deploy it to a server with
+  Docker and Caddy; not currently live.
 - **Shared** — zod contracts typing both sides of the wire.
 
 ## Quick start
