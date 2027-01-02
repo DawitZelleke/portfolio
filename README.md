@@ -1,8 +1,7 @@
-# DAVEVSGOLIATH — dawitzelleke.dev platform
+# Dawit Zelleke: portfolio
 
-Portfolio of **Dawit Zelleke** — full-stack developer, Ottawa. Not a
-static page: a small production system, run end-to-end as proof of the
-skills it presents.
+Portfolio of **Dawit Zelleke**, full-stack developer, Ottawa. Live at
+[dawitzelleke.vercel.app](https://dawitzelleke.vercel.app).
 
 - **Front end** — React 19 · TypeScript · Tailwind v4 · Vite · motion ·
   TanStack Query. Single-page portfolio + markdown case studies + admin
